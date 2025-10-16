@@ -27,7 +27,6 @@
 #  Also Connect Other GND to D1b
 
 from machine import Pin 
-from time import sleep_ms
 
 D1 = 34   # Use D1 Channel to read the pulse
 i = 0     # Pulse counter
@@ -37,9 +36,10 @@ def counter(pin):
     i = i+1
     print(i)
 
-tick = Pin(D1, Pin.IN)
-tick.irq(trigger=Pin.IRQ_FALLING, handler=counter)
+pulse_check = Pin(D1, Pin.IN)
+pulse_check.irq(trigger=Pin.IRQ_FALLING, handler=counter)
 
 while True:
     pass
 ```
+
