@@ -1,5 +1,5 @@
+ให้อ่านเป็นค่า digital ก่อน เดี๋ยวทาสอนปรับเป็น ppm ทีหลัง
 
-ตัวอย่างที่ละเอียด (แต่เอามาใช้วัด CO2)
 * https://www.modulemore.com/en/article/54/การใช้งานเซนเซอร์วัดแก๊ส-co2-ด้วย-mq135?srsltid=AfmBOopiczpgCA1LgSqvZnoD-b3V5HOuOlj-dVYVngfi_xA4N3Blybge
 * https://www.winsen-sensor.com/d/files/PDF/Semiconductor%20Gas%20Sensor/MQ135%20(Ver1.4)%20-%20Manual.pdf
 * https://www.olimex.com/Products/Components/Sensors/Gas/SNS-MQ135/resources/SNS-MQ135.pdf
