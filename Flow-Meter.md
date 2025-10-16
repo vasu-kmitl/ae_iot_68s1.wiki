@@ -45,7 +45,7 @@ while True:
 
 ต่อไป เพิ่ม Timer เพื่อแสดงผลตามรอบเวลา (interval) ที่กำหนด
 
-### เพิ่ม
+เพิ่ม
 * from machine import Timer
 * ฟังก์ชั่น timer_irq
 * สร้าง Timer object
@@ -85,6 +85,5 @@ def counter_irq(pin):
         i = 0
         print('Counter has been reset.')
 ```
-นอกจากนี้ ขั้นต่อไปให้เอาค่า volume per pulse (จาก datasheet) มาคำนวณหาปริมาตรน้ำที่ปั๊มได้ต่อไป
-``
+นอกจากนี้ ขั้นต่อไปให้เอาค่า volume per pulse (จาก datasheet) มาคำนวณหาปริมาตรน้ำที่ปั๊มได้ต่อไป  
 รวมถึงอาจเพิ่มเงื่อนไขถ้าค่า counter หรือปริมาตรไม่เปลี่ยน ก็ไม่ต้อง publish (ขึ้นกับความเหมาะสม)
