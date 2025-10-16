@@ -5,5 +5,6 @@
 * https://medium.com/@rubfi/measuring-co2-with-esp8266-and-micropython-41a599e927a6
 * https://www.researchgate.net/publication/328875972_Influence_of_Temperature_and_Humidity_on_the_Output_Resistance_Ratio_of_the_MQ-135_Sensor
 * https://www.codrey.com/electronic-circuits/how-to-use-mq-135-gas-sensor/
+* https://easyeda.com/modules/MQ-135-Schematic-Module_14cf0a4bf8694912a79e60b4167deac0
 
 <img width="562" height="277" alt="image" src="https://github.com/user-attachments/assets/3c557f01-208e-44ab-8a7c-8aec841fccf0" />
