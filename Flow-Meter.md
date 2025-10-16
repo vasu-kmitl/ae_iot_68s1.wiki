@@ -86,3 +86,5 @@ def counter_irq(pin):
         print('Counter has been reset.')
 ```
 นอกจากนี้ ขั้นต่อไปให้เอาค่า volume per pulse (จาก datasheet) มาคำนวณหาปริมาตรน้ำที่ปั๊มได้ต่อไป
+``
+รวมถึงอาจเพิ่มเงื่อนไขถ้าค่า counter หรือปริมาตรไม่เปลี่ยน ก็ไม่ต้อง publish (ขึ้นกับความเหมาะสม)
