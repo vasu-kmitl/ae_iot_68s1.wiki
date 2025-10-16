@@ -31,15 +31,58 @@ from machine import Pin
 D1 = 34   # Use D1 Channel to read the pulse
 i = 0     # Pulse counter
 
-def counter(pin):
+def counter_irq(pin):
     global i
     i = i+1
     print(i)
 
 pulse_check = Pin(D1, Pin.IN)
-pulse_check.irq(trigger=Pin.IRQ_FALLING, handler=counter)
+pulse_check.irq(trigger=Pin.IRQ_FALLING, handler=counter_irq)
 
 while True:
     pass
+```
+
+ต่อไป เพิ่ม Timer เพื่อแสดงผลตามรอบเวลา (interval) ที่กำหนด
+
+### เพิ่ม
+* from machine import Timer
+* ฟังก์ชั่น timer_irq
+* สร้าง Timer object
+* กำหนดการใช้งาน เช่น ระยะเวลา และชื่อฟังก์ชั่นที่จะให้ไปทำงาน (timer_irq)
+
+## Code 2: เพิ่ม Timer
+```
+from machine import Pin, Timer 
+
+D1 = 34   # Use D1 Channel to read the pulse
+i = 0     # Pulse counter
+
+def counter_irq(pin):
+    global i
+    i = i+1
+
+def timer_irq(timer):
+    print(i)
+
+pulse_check = Pin(D1, Pin.IN)
+pulse_check.irq(trigger=Pin.IRQ_FALLING, handler=counter_irq)
+tmr = Timer(0)
+tmr.init(period = 5000, callback=timer_irq) # 5 second interval
+
+while True:
+    pass
+```
+
+อาจเพิ่มค่า maximum ไว้ reset counter
+```
+N = 500  # Set maximum value to reset the counter
+
+def counter_irq(pin):
+    global i
+    i = i+1
+    if i >= N:
+        i = 0
+        print('Counter has been reset.')
 ```
 
