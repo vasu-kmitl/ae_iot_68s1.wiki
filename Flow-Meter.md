@@ -11,10 +11,10 @@
 <img width="549" height="454" alt="image" src="https://github.com/user-attachments/assets/74656c32-b5ac-468e-8e5a-7d2c8887a429" />
 
 ## Wiring
-#  Rwd    --> 5V
-#  Black  --> GND
-#  Yellow --> D1A (IO34)
-#  Also, connect other GND to D1B 
+* Red    --> 5V
+* Black  --> GND
+* Yellow --> D1A (IO34)
+* Also, connect other GND to D1B 
 
 ## Code 1: Test the Magnetic Pickup Sensor to count the Pulse
 ```
@@ -26,17 +26,18 @@
 #  Yellow --> D1a (IO34)
 #  Also Connect Other GND to D1b
 
-
 from machine import Pin 
 from time import sleep_ms
 
-i = 0
+D1 = 34   # Use D1 Channel to read the pulse
+i = 0     # Pulse counter
+
 def counter(pin):
     global i
-    print(i)
     i = i+1
+    print(i)
 
-tick = Pin(34, Pin.IN)
+tick = Pin(D1, Pin.IN)
 tick.irq(trigger=Pin.IRQ_FALLING, handler=counter)
 
 while True:
