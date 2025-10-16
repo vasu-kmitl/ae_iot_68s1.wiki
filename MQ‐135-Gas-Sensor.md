@@ -1,6 +1,9 @@
 
 ตัวอย่างที่ละเอียด (แต่เอามาใช้วัด CO2)
 * https://www.modulemore.com/en/article/54/การใช้งานเซนเซอร์วัดแก๊ส-co2-ด้วย-mq135?srsltid=AfmBOopiczpgCA1LgSqvZnoD-b3V5HOuOlj-dVYVngfi_xA4N3Blybge
+* https://www.winsen-sensor.com/d/files/PDF/Semiconductor%20Gas%20Sensor/MQ135%20(Ver1.4)%20-%20Manual.pdf
+* https://www.olimex.com/Products/Components/Sensors/Gas/SNS-MQ135/resources/SNS-MQ135.pdf
+* https://github.com/rubfi/MQ135
 * https://www.waveshare.com/wiki/MQ-135_Gas_Sensor
 * https://files.waveshare.com/upload/6/62/MQ-135-Gas-Sensor-Schematic.pdf
 * https://medium.com/@rubfi/measuring-co2-with-esp8266-and-micropython-41a599e927a6
