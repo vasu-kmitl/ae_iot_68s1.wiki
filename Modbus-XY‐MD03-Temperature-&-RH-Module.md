@@ -1,4 +1,4 @@
-## Modbus XY-MD03 Temperature & RH Module
+# Modbus XY-MD03 Temperature & RH Module
 _(เป็นโมดูลเดียวกันกับ XY-MD02 ต่างกันที่ casing)_
 * https://shopee.co.th//Diymore-DC5-28V-RS485-เครื่องส่งสัญญาณอุณหภูมิและความชื้น-Modbus-XY-MD03-เครื่องเก็บอุณหภูมิและความชื้น-PE-กันน้ํา-i.166913933.23883756229
 * https://attach01.oss-us-west-1.aliyuncs.com/IC/Datasheet/GY21249.pdf
@@ -6,15 +6,17 @@ _(เป็นโมดูลเดียวกันกับ XY-MD02 ต่า
 <img width="712" height="817" alt="image" src="https://github.com/user-attachments/assets/60f7fbf8-8cb2-46ec-b26e-766c17594687" />
 <img width="642" height="394" alt="image" src="https://github.com/user-attachments/assets/52fee737-d15a-4ff9-b5ed-32e8e907db24" />
 
-# ศิกษาการอ่านค่าจาก Modbus XY-MD03
+## ตัวอย่างการอ่านค่าจาก Modbus XY-MD03
 * https://khunsomsak.medium.com/วิธีใช้-rs485-high-precision-sht20-temperature-humidity-sensor-e813418724bc
 
-# RS485 Pinout for Artron Farm One Board
+## Wiring
+<img width="835" height="475" alt="image" src="https://github.com/user-attachments/assets/00a1f4e9-91b8-4ce8-8962-07a0f4234e2b" />
+
+## RS485 Pinout for Artron Farm One Board
 * https://dl.artronshop.co.th/Farm1/Schematic_IOXESP32%20Farm%20Base_2021-11-24.pdf
 <img width="205" height="69" alt="image" src="https://github.com/user-attachments/assets/f33e242a-a056-4026-a4cc-e58cd4003e00" />
 
-
-## Code
+# Code
 * https://github.com/vasu-kmitl/ae_iot_68s1/blob/main/xy_md03.py
 
 ```
