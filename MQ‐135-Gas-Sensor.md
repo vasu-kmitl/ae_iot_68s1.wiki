@@ -1,6 +1,7 @@
 
 ตัวอย่างที่ละเอียด (แต่เอามาใช้วัด CO2)
 * https://www.modulemore.com/en/article/54/การใช้งานเซนเซอร์วัดแก๊ส-co2-ด้วย-mq135?srsltid=AfmBOopiczpgCA1LgSqvZnoD-b3V5HOuOlj-dVYVngfi_xA4N3Blybge
+* https://www.waveshare.com/wiki/MQ-135_Gas_Sensor
 * https://files.waveshare.com/upload/6/62/MQ-135-Gas-Sensor-Schematic.pdf
 * https://medium.com/@rubfi/measuring-co2-with-esp8266-and-micropython-41a599e927a6
 * https://www.researchgate.net/publication/328875972_Influence_of_Temperature_and_Humidity_on_the_Output_Resistance_Ratio_of_the_MQ-135_Sensor
