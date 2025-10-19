@@ -9,8 +9,24 @@
 <img width="506" height="396" alt="image" src="https://github.com/user-attachments/assets/3dd98487-9b9a-4c9e-8015-8d22c1ff5fbb" /><br>
 <img width="226" height="142" alt="image" src="https://github.com/user-attachments/assets/79b22aa3-0998-4874-a6d1-d70bfb75bd11" /><br>
 บอร์ดที่ใช้ ใส่ RL = 1 kOhm
- 
-ให้อ่านเป็นค่า digital ก่อน เดี๋ยวทาสอนปรับเป็น ppm ทีหลัง
+
+# การหา ppm ของ Ammonia
+<img width="777" height="328" alt="image" src="https://github.com/user-attachments/assets/86169a5f-fbaa-4379-b408-cd4760c5e9c9" /><br>
+* Rs คือ ความต้านทานของ sensor ที่วัดได้
+* Ro คือ ความต้านทานของ sensor ที่วัดได้ใน clean air (ไม่มีแก๊สที่ต้องการวัด)
+* ในการศึกษาเบื้องต้นนี้ ยังไม่พิจารณาอิทธิพลจากอุณหถูมิและความชื้น <br><br>
+
+* จากการนำกราฟข้างต้นมาหาสมการ regression สำหรับ ammonia โดย x = log(Rs/Ro), y = log(ppm)<br>
+<img width="344" height="162" alt="image" src="https://github.com/user-attachments/assets/79c69797-3e80-4bc0-b3b8-056793054ceb" /><br>
+<img width="757" height="474" alt="image" src="https://github.com/user-attachments/assets/47d9f742-ed10-4544-82b1-bd1c464d65c8" /><br>
+* ได้สมการ  log(ppm) = -2.25*log(Rs/Ro) + 0.659     [1]<br>
+
+
+## คำนวณ
+<img width="721" height="586" alt="image" src="https://github.com/user-attachments/assets/e8646a9d-a720-4f6e-b4c7-cad4061b4d8f" /><br>
+* ได้สมการ Rs/Ro = RL/Ro (Vc/Vo - 1)     [2]<br>
+
+
 
 * https://www.modulemore.com/en/article/54/การใช้งานเซนเซอร์วัดแก๊ส-co2-ด้วย-mq135?srsltid=AfmBOopiczpgCA1LgSqvZnoD-b3V5HOuOlj-dVYVngfi_xA4N3Blybge
 * https://www.winsen-sensor.com/d/files/PDF/Semiconductor%20Gas%20Sensor/MQ135%20(Ver1.4)%20-%20Manual.pdf
