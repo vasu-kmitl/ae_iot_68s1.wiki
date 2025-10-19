@@ -13,16 +13,22 @@ Capacitive Moisture Sensor is a soil moisture sensor based on capacitance change
 * โดยมี pin ที่เชื่อมกับ ADC อยู่ 2 pins คือ 27 และ 32 ซึ่งทั้ง 2 ขานี้จะได้ resolution และ sensitivity มาตรฐานของ ESP32 คือ 3.3V = 2^12 = 4096
 * นอกจากนี้ สิ่งที่ต้องพิจารณาในการใช้ ADC บน MicroPython คือการกำหนด Attenuation ที่เหมาะสม
 * เนื่องจากที่จริงแล้ว ADC บน ESP32 ใช้ Vref = 1.1V
-* ดังนั้น ที่ Attn = 0dB (ไม่มีการลดขนาดสัญญาณ) ค่า digital 4096 = 1.1V
-* ESP32 สามารถตั้งค่า Attn เป็น -2.5dB -6dB และ -11dB เพื่อให้สามารถวัดแรงดันที่สูงกว่า 1.1V ได้
 
 $$ \text{Attenuation (dB)} = 20 \times \log_{10} \left( \frac{V_{in}}{V_{out}} \right) $$
+$$ \frac{V_{in}}{V_{out}} = 10^{\text{dB}/20} = \text{Ratio} $$
 
-$$ \frac{V_{out}}{V_{in}} = 10^{-(\text{dB})/20} $$
+* โดย  
+\- Vin คือ แรงดันที่ป้อนให้กับ ESP32 เพื่อแปลงเป็นค่า digital  
+\- Vout คือ แรงดันที่ ADC ได้รับ  
+\- Ratio หรือ สัดส่วนระหว่าง Vin/Vout คืออัตราการลดทอนสัญญาณ  
 
+* ที่ Attn = 0dB (ไม่มีการลดขนาดสัญญาณ) ค่า digital 4096 = 1.1V
+* ESP32 สามารถตั้งค่า Attn เป็น -2.5dB -6dB และ -11dB เพื่อให้สามารถวัดแรงดันที่สูงกว่า 1.1V ได้  
 
-<img width="442" height="218" alt="image" src="https://github.com/user-attachments/assets/d8017cf2-0b39-4684-8d7b-defe7c708dbb" /><br>
-<img width="650" height="380" alt="image" src="https://github.com/user-attachments/assets/486be26d-0769-4577-b078-b1fa47fe2303" />
+<img width="495" height="122" alt="image" src="https://github.com/user-attachments/assets/a3290d4b-96de-4f5a-857c-8b6764bc18c3" /><br>
+
+\*  Vin = Vout * Ratio โดย Vin (max) = 1.1 * Ratio คือ Vin ที่ป้อนแล้วได้แรงดันที่ ADC 1.1V (maximum ADC voltage)  
+\** Vin สูงสุดที่ Attn 11 dB คำนวณได้ 3.9V แต่ ESP32 รับแรงดันได้เพียง 3.3V ส่งผลให้ช่วงปลายของย่านนี้ มีปัญหา saturation และ nonlinearity
 
 
  
