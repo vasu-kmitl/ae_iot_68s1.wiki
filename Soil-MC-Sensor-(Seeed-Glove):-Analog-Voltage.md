@@ -5,6 +5,10 @@ Capacitive Moisture Sensor is a soil moisture sensor based on capacitance change
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/4e165800-6559-4daf-b28a-896f88eadf62" />
 
+## Schematic
+<img width="1257" height="354" alt="image" src="https://github.com/user-attachments/assets/413af38b-74b1-4681-8602-96b5904da0b1" />
+
+## Reading
 * เนื่องจาก output เป็น analog voltage สามารถใช้ analog channel เพื่ออ่านค่าได้
 * ให้ศึกษาเรื่อง ADC เพื่อให้อ่านค่าได้อย่างเหมาะสมแม่นยำ<br>
 https://github.com/vasu-kmitl/ae_iot_68s1/wiki/ADC
