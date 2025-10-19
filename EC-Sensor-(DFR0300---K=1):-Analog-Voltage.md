@@ -19,4 +19,5 @@ while True:
     print(d, EC)
     sleep(3)
 ```
-* ศึกษาเรื่อง ADC เพื่อให้อ่านค่าได้อย่างเหมาะสมแม่นยำ
+* ให้ศึกษาเรื่อง ADC เพื่อให้อ่านค่าได้อย่างเหมาะสมแม่นยำ<br>
+https://github.com/vasu-kmitl/ae_iot_68s1/wiki/ADC
