@@ -9,3 +9,8 @@ Capacitive Moisture Sensor is a soil moisture sensor based on capacitance change
 * พบว่าบอร์ด Artron Farm One มี header ที่เชื่อมต่อกับ IO pin ปกติ ไว้ด้วย ดังภาพ
 <img width="1354" height="628" alt="image" src="https://github.com/user-attachments/assets/fe9232e8-7ac7-4fac-bc7a-feaedd6e77d2" />
 * โดยมี pin ที่เชื่อมกับ ADC อยู่ 2 pins คือ 27 และ 32 ซึ่งทั้ง 2 ขานี้จะได้ resolution และ sensitivity มาตรฐานของ ESP32 คือ 3.3V = 2^12 = 4096
+* นอกจากนี้ สิ่งที่ต้องพิจารณาในการใช้ ADC บน MicroPython คือการกำหนด Attenuation ที่เหมาะสม
+<img width="1121" height="650" alt="image" src="https://github.com/user-attachments/assets/e37e9b6e-da11-47ed-ba04-5e17856eb059" />
+* เนื่องจากที่จริงแล้ว ADC บน ESP32 ใช้ Vref = 1.1V
+* ดังนั้น ที่ Attn = 0dB (ไม่มีการลดขนาดสัญญาณ) ค่า digital 4096 = 1.1V
+* ESP32 สามารถตั้งค่า Attn เป็น -2.5dB -6dB และ -11dB เพื่อให้ผู้ใช้กำหนดค่า Vref เป็น
