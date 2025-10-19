@@ -4,6 +4,7 @@
 <img width="240" height="168" alt="image" src="https://github.com/user-attachments/assets/118f7e0f-ba6f-40e2-92d6-d7f3dca50f2a" />
 
 # Schematic
+<img width="562" height="277" alt="image" src="https://github.com/user-attachments/assets/3c557f01-208e-44ab-8a7c-8aec841fccf0" /><br>
 <img width="556" height="244" alt="image" src="https://github.com/user-attachments/assets/8c65df54-6e85-424e-8421-cf4c873dc14b" /><br>
 พิจารณาเฉพาะส่วนที่อ่านค่าแก๊ส<br>
 <img width="506" height="396" alt="image" src="https://github.com/user-attachments/assets/3dd98487-9b9a-4c9e-8015-8d22c1ff5fbb" /><br>
@@ -14,6 +15,7 @@
 <img width="777" height="328" alt="image" src="https://github.com/user-attachments/assets/86169a5f-fbaa-4379-b408-cd4760c5e9c9" /><br>
 * Rs คือ ความต้านทานของ sensor ที่วัดได้
 * Ro คือ ความต้านทานของ sensor ที่วัดได้ใน clean air (ไม่มีแก๊สที่ต้องการวัด)
+* Rso คือ ความต้านทานของ sensor ที่วัดที่ test condition (400 ppm)
 * ในการศึกษาเบื้องต้นนี้ ยังไม่พิจารณาอิทธิพลจากอุณหถูมิและความชื้น <br><br>
 
 * จากการนำกราฟข้างต้นมาหาสมการ regression สำหรับ ammonia โดย x = log(Rs/Ro), y = log(ppm)<br>
@@ -21,11 +23,15 @@
 <img width="757" height="474" alt="image" src="https://github.com/user-attachments/assets/47d9f742-ed10-4544-82b1-bd1c464d65c8" /><br>
 * ได้สมการ  log(ppm) = -2.25*log(Rs/Ro) + 0.659 <br>
 
-
 ## คำนวณ
 <img width="721" height="586" alt="image" src="https://github.com/user-attachments/assets/e8646a9d-a720-4f6e-b4c7-cad4061b4d8f" /><br>
 * ได้สมการ Rs/Ro = RL/Ro (Vc/Vo - 1) <br>
 * เมื่อวัดค่า Vo ได้ ก็จะสามารถคำนวณ Rs/Ro และ ppm ได้ตามลำดับ
+* พิจารณาที่ test condition 400ppm <br>
+จากกราฟ Fig.3, จะได้ Rs/Ro = 0.135 <br>
+จากกราฟ Fig.4, ที่อุณหภูมิ 30 degC, ความชื้น 60%RH จะได้ Rs/Ro = 1.0 <br>
+จาก Rs/Ro = RL/Ro (Vc/Vo - 1)
+ได้ 0.135 = 1k/Ro (1k/Ro -1)
 
 ## ADC Reading
 ```
@@ -54,4 +60,3 @@ while True:
 * https://www.codrey.com/electronic-circuits/how-to-use-mq-135-gas-sensor/
 * https://easyeda.com/modules/MQ-135-Schematic-Module_14cf0a4bf8694912a79e60b4167deac0
 
-<img width="562" height="277" alt="image" src="https://github.com/user-attachments/assets/3c557f01-208e-44ab-8a7c-8aec841fccf0" />
