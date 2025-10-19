@@ -11,7 +11,7 @@ Capacitive Moisture Sensor is a soil moisture sensor based on capacitance change
 from machine import ADC, Pin
 from time import sleep
 
-adc = ADC(Pin(32))  # A1 on Artron Farm One
+adc = ADC(Pin(36))       # A1 Channel on Artron Farm One Board
 adc.atten(ADC.ATTN_11DB) # for 3.3V Full range
 
 while True:
@@ -26,6 +26,20 @@ while True:
 <img height="400" alt="image" src="https://github.com/user-attachments/assets/fe9232e8-7ac7-4fac-bc7a-feaedd6e77d2" />
 
 * โดยมี pin ที่เชื่อมกับ ADC อยู่ 2 pins คือ 27 และ 32 ซึ่งทั้ง 2 ขานี้จะได้ resolution และ sensitivity มาตรฐานของ ESP32 คือ 3.3V = 2^12 = 4096
+
+```
+from machine import ADC, Pin
+from time import sleep
+
+adc = ADC(Pin(32))       # IO32 (Native ESP32 port / No extra circuit on Artron Farm One Board)
+adc.atten(ADC.ATTN_11DB) # for 3.3V Full range
+
+while True:
+    d = adc.read()
+    print(d)
+    sleep(1)
+```
+
 * นอกจากนี้ สิ่งที่ต้องพิจารณาในการใช้ ADC บน MicroPython คือการกำหนด Attenuation ที่เหมาะสม
 * เนื่องจากที่จริงแล้ว ADC บน ESP32 ใช้ Vref = 1.1V
 
