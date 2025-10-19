@@ -17,16 +17,31 @@
 * ในการศึกษาเบื้องต้นนี้ ยังไม่พิจารณาอิทธิพลจากอุณหถูมิและความชื้น <br><br>
 
 * จากการนำกราฟข้างต้นมาหาสมการ regression สำหรับ ammonia โดย x = log(Rs/Ro), y = log(ppm)<br>
-<img width="344" height="162" alt="image" src="https://github.com/user-attachments/assets/79c69797-3e80-4bc0-b3b8-056793054ceb" /><br>
+<img width="521" height="188" alt="image" src="https://github.com/user-attachments/assets/a6864a06-b335-446f-9cac-d85ba06f371b" /><br>
 <img width="757" height="474" alt="image" src="https://github.com/user-attachments/assets/47d9f742-ed10-4544-82b1-bd1c464d65c8" /><br>
-* ได้สมการ  log(ppm) = -2.25*log(Rs/Ro) + 0.659     [1]<br>
+* ได้สมการ  log(ppm) = -2.25*log(Rs/Ro) + 0.659 <br>
 
 
 ## คำนวณ
 <img width="721" height="586" alt="image" src="https://github.com/user-attachments/assets/e8646a9d-a720-4f6e-b4c7-cad4061b4d8f" /><br>
-* ได้สมการ Rs/Ro = RL/Ro (Vc/Vo - 1)     [2]<br>
+* ได้สมการ Rs/Ro = RL/Ro (Vc/Vo - 1) <br>
+* เมื่อวัดค่า Vo ได้ ก็จะสามารถคำนวณ Rs/Ro และ ppm ได้ตามลำดับ
 
+## ADC Reading
+```
+from machine import ADC, Pin
+from time import sleep
 
+adc = ADC(Pin(32))       # IO32 (Native ESP32 port / No extra circuit on Artron Farm One Board)
+adc.atten(ADC.ATTN_11DB) # for 3.3V Full range
+
+while True:
+    d  = adc.read()
+    Vo = d/4096*3.3
+    RsRo 
+    print(d)
+    sleep(1)
+```
 
 * https://www.modulemore.com/en/article/54/การใช้งานเซนเซอร์วัดแก๊ส-co2-ด้วย-mq135?srsltid=AfmBOopiczpgCA1LgSqvZnoD-b3V5HOuOlj-dVYVngfi_xA4N3Blybge
 * https://www.winsen-sensor.com/d/files/PDF/Semiconductor%20Gas%20Sensor/MQ135%20(Ver1.4)%20-%20Manual.pdf
