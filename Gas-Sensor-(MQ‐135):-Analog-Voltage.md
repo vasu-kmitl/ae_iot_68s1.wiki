@@ -1,3 +1,15 @@
+## Specifications
+<img width="787" height="551" alt="image" src="https://github.com/user-attachments/assets/86ff9fbc-3c77-4f2e-81d0-e21063c4c5a7" />
+<img width="782" height="272" alt="image" src="https://github.com/user-attachments/assets/60df12b8-64e8-40c6-9b5a-a7e4f48ce8d7" />
+<img width="240" height="168" alt="image" src="https://github.com/user-attachments/assets/118f7e0f-ba6f-40e2-92d6-d7f3dca50f2a" />
+
+# Schematic
+<img width="556" height="244" alt="image" src="https://github.com/user-attachments/assets/8c65df54-6e85-424e-8421-cf4c873dc14b" /><br>
+พิจารณาเฉพาะส่วนที่อ่านค่าแก๊ส<br>
+<img width="506" height="396" alt="image" src="https://github.com/user-attachments/assets/3dd98487-9b9a-4c9e-8015-8d22c1ff5fbb" /><br>
+<img width="226" height="142" alt="image" src="https://github.com/user-attachments/assets/79b22aa3-0998-4874-a6d1-d70bfb75bd11" /><br>
+บอร์ดที่ใช้ ใส่ RL = 1 kOhm
+ 
 ให้อ่านเป็นค่า digital ก่อน เดี๋ยวทาสอนปรับเป็น ppm ทีหลัง
 
 * https://www.modulemore.com/en/article/54/การใช้งานเซนเซอร์วัดแก๊ส-co2-ด้วย-mq135?srsltid=AfmBOopiczpgCA1LgSqvZnoD-b3V5HOuOlj-dVYVngfi_xA4N3Blybge
