@@ -1,3 +1,4 @@
+## Pinouts
 
 Capacitive Moisture Sensor is a soil moisture sensor based on capacitance changes.
 * https://wiki.seeedstudio.com/Grove-Capacitive_Moisture_Sensor-Corrosion-Resistant/
@@ -5,6 +6,20 @@ Capacitive Moisture Sensor is a soil moisture sensor based on capacitance change
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/4e165800-6559-4daf-b28a-896f88eadf62" />
 
 * เนื่องจาก output เป็น analog voltage สามารถใช้ analog channel เพื่ออ่านค่าได้
+
+```
+from machine import ADC, Pin
+from time import sleep
+
+adc = ADC(Pin(32))  # A1 on Artron Farm One
+adc.atten(ADC.ATTN_11DB) # for 3.3V Full range
+
+while True:
+    d = adc.read()
+    print(d)
+    sleep(1)
+```
+
 * อย่างไรก็ตาม Artron Farm One Board ใช้จงจรเพื่อขยาย maximum voltage ขึ้นไป 3 เท่า (ดูจาก sheet รายวิชาที่อธิบายบอร์ดนี้) ทำให้สามารถรับสัญญาณสูงสุดได้ถึง 9.9V (จากปกติ 3.3V ใน ESP32 โดยทั่วไป) แต่ก็ส่งผลให้ output จากวงจรวัดทั่วไปที่ใช้แหล่งจ่ายไฟ 3.3V ซึ่งมี output ไม่เกิน 3.3V หรือ 5V มี resolution ลดลง 3 หรือ 2 เท่า ตามลำดับ คือแสดงค่า digital สูงสุดได้เพียง 4096/3 หรือ 4096/2 จากค่าเต็มสเกลที่ 4096
 * พบว่าบอร์ด Artron Farm One มี header ที่เชื่อมต่อกับ IO pin ปกติ ไว้ด้วย ดังภาพ
 
