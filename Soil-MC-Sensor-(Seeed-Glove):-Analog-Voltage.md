@@ -7,6 +7,7 @@ Capacitive Moisture Sensor is a soil moisture sensor based on capacitance change
 
 * เนื่องจาก output เป็น analog voltage สามารถใช้ analog channel เพื่ออ่านค่าได้
 
+## Code 1: ADC Reading on Artron Farm One's Analog Input
 ```
 from machine import ADC, Pin
 from time import sleep
@@ -24,9 +25,12 @@ while True:
 * พบว่าบอร์ด Artron Farm One มี header ที่เชื่อมต่อกับ IO pin ปกติ ไว้ด้วย ดังภาพ
 
 <img height="400" alt="image" src="https://github.com/user-attachments/assets/fe9232e8-7ac7-4fac-bc7a-feaedd6e77d2" />
+<img width="563" height="1000" alt="image" src="https://github.com/user-attachments/assets/a3169b72-ce0e-49c2-adc9-4e1c17b148a3" />
+
 
 * โดยมี pin ที่เชื่อมกับ ADC อยู่ 2 pins คือ 27 และ 32 ซึ่งทั้ง 2 ขานี้จะได้ resolution และ sensitivity มาตรฐานของ ESP32 คือ 3.3V = 2^12 = 4096
 
+## Code 1: ADC Reading on Artron Farm One's Native Analog Input
 ```
 from machine import ADC, Pin
 from time import sleep
@@ -39,8 +43,8 @@ while True:
     print(d)
     sleep(1)
 ```
-
-* นอกจากนี้ สิ่งที่ต้องพิจารณาในการใช้ ADC บน MicroPython คือการกำหนด Attenuation ที่เหมาะสม
+## ADC Attenuation (Optional)
+* สิ่งที่ต้องพิจารณาในการใช้ ADC อย่างมีประสิทธิภาพบน MicroPython คือการกำหนด Attenuation ที่เหมาะสม
 * เนื่องจากที่จริงแล้ว ADC บน ESP32 ใช้ Vref = 1.1V
 
 $$ \text{Attenuation (dB)} = 20 \times \log_{10} \left( \frac{V_{in}}{V_{out}} \right) $$
@@ -59,5 +63,21 @@ $$ \frac{V_{in}}{V_{out}} = 10^{\text{dB}/20} = \text{Ratio} $$
 \*  Vin = Vout * Ratio โดย Vin (max) = 1.1 * Ratio คือ Vin ที่ป้อนแล้วได้แรงดันที่ ADC 1.1V (maximum ADC voltage)  
 \** Vin สูงสุดที่ Attn 11 dB คำนวณได้ 3.9V แต่ ESP32 รับแรงดันได้เพียง 3.3V ส่งผลให้ช่วงปลายของย่านนี้ มีปัญหา saturation และ nonlinearity
 
+## Calibration
+* ในการใช้งานที่ถูกต้อง จำเป็นต้องมีการ calibrate ค่าของ sensor ให้สัมพันธ์กับค่าทางกายภาพจริงที่ต้องการอ่าน
+* ในกรณีนี้ เป็นการใช้เซนเซอร์เพื่อวัดค่าความชื้น จึงต้องทำการ calibrate ค่าของเซนเซอร์กับความชื้นดิน
+* ตัวอย่างส่วนใหญ่นิยมอ่านค่าเซนเซอร์จุ่มน้ำแทนความชื้น 100% และเซนเซอร์ในอากาศแทนความชื้น 0% ซึ่ง 
+* แนวคิดข้างต้น "ผิด" เนื่องจากสิ่งที่ต้องการวัดที่จริง คือ ความชื้นใน "ดิน" โดยการอ่านค่า capacitance ซึ่งวิธีข้างต้นไม่มีดิน ค่าที่ได้จึงเป็นเพียงตัวแทน capacitance ของน้ำและอากาศ
+* วิธีที่ถูกต้องคือการเตรียมตัวอย่างดินที่ความชื้นต่างๆกัน ตั้งแต่แห้งสนิท (ด้วยตู้อบลมร้อน) ไปจนถึงเปียกที่ field capacity (อิ่มตัวด้วยน้ำ/อุ้มน้ำโดยไม่หยดหรือล้นออกมา) ทำแล้ววัดค่า digital number ที่สัมพันธ์กับ capacitance ที่ความชื้นที่ต่างกันนั้น
+* ควรทดลองโดยมีค่าความชื้น 4-5 ระดับ และแต่ละระดับ มีจำนวนตัวอย่าง 3 ซ้ำเป็นอย่างน้อย
+* หลังจากการวัด ให้นำดินไปอบในตู้อบลมร้อน ชั่งมวลดินทั้งเปียกและแห้ง แล้วคำนวณค่าความชื้น ดังนี้<br>
 
- 
+**MC=(w−d)/w∗100<br>**
+where <br>
+\- MC is the moisture content (% dry basis)<br>
+\- w is the weight while wet<br>
+\- d is the weight while dry<br>
+
+* จากนั้นนำไป plot graph แล้วหาสมการ regression เพื่อใช้ในการคำนวณค่าความชื้นจากค่า digital number ที่ได้
+<img width="573" height="384" alt="image" src="https://github.com/user-attachments/assets/61eee3fd-a25c-4623-9a26-cf307129051a" />
+
