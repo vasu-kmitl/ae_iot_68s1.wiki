@@ -68,7 +68,7 @@ Rs/R0 = Gas Concentration<br><br>
 <img width="182" height="63" alt="image" src="https://github.com/user-attachments/assets/b875cdee-065b-4e6b-8557-175671264848" /><br>
 * คำนวณค่า ppm <br>
 <img width="322" height="108" alt="image" src="https://github.com/user-attachments/assets/5f2c257e-840a-41a3-b199-00b5f2bf5a57" /><br>
-	​
+* หมายเหตุ หากมี ก๊าซมาตรฐานสำหรับ calibrate โดยเฉพาะ สามารถวัดและคำนวณ R0 จากสูตรข้างต้นได้โดยตรง (แต่ควรเฉลี่ยจากการวัดหลายซ้ำ) <br>​
 
 ## ADC Reading
 ```
