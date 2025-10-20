@@ -12,18 +12,18 @@
 <img width="782" height="272" alt="image" src="https://github.com/user-attachments/assets/60df12b8-64e8-40c6-9b5a-a7e4f48ce8d7" />
 <img width="240" height="168" alt="image" src="https://github.com/user-attachments/assets/118f7e0f-ba6f-40e2-92d6-d7f3dca50f2a" />
 
-# Schematic Diagram
+## Schematic Diagram
 <img width="562" height="277" alt="image" src="https://github.com/user-attachments/assets/3c557f01-208e-44ab-8a7c-8aec841fccf0" /><br>
 <img width="556" height="244" alt="image" src="https://github.com/user-attachments/assets/8c65df54-6e85-424e-8421-cf4c873dc14b" /><br>
 * พิจารณาเฉพาะส่วนที่อ่านค่าแก๊ส<br>
 <img width="506" height="396" alt="image" src="https://github.com/user-attachments/assets/3dd98487-9b9a-4c9e-8015-8d22c1ff5fbb" /><br>
 
-## การทำงานของฮีตเตอร์ (Heater)
+## Heater
 * ลวดความร้อน (H) ภายในเซนเซอร์ใช้แรงดัน 5 V เพื่อรักษาอุณหภูมิให้สาร SnO₂ ทำงานได้ดี
 * หากฮีตเตอร์ทำงานไม่คงที่ → ค่า Rs จะไม่เสถียร → ต้องใช้แหล่งจ่ายไฟ 5 V ที่นิ่ง
 * ควรเผาไหม้หรือ pre-heat อย่างน้อย 24–48 ชั่วโมงก่อนใช้งานจริง
 
-## การแปลงเป็นสัญญาณไฟฟ้า
+## Voltage Conversion
 * ตัวเซนเซอร์จะต่อเป็นวงจรแบ่งแรงดัน (Voltage Divider) กับ ตัวต้านทานภายนอก (Load Resistor, RL)<br>
 * เมื่อความต้านทานของ SnO₂ (Rs) เปลี่ยน → แรงดันตกคร่อม RL ก็เปลี่ยน<br>
 
@@ -34,7 +34,7 @@
 * จึงควรเปลี่ยน RL เป็น 20 kOhm เพื่อให้ได้ย่ายของ Vout ที่เหมาะสม<br>
 <img width="247" height="134" alt="image" src="https://github.com/user-attachments/assets/7c1364d4-2518-48a3-aa8a-4a46133fb01b" /><br>
 
-## การวัดค่า Ammonia Concentration (ppm)
+## Ammonia Concentration (ppm)
 * การแปลงค่าความเข้มข้นต้องเทียบกับกราฟ Calibration จาก datasheet
 * เราสามารถวัดแรงดันที่ RL แล้วนำไปคำนวณค่าความเข้มข้นของก๊าซได้จากสัดส่วน<br><br>
 Rs/R0 = Gas Concentration<br><br>
@@ -42,7 +42,7 @@ Rs/R0 = Gas Concentration<br><br>
 \- Rs คือ ความต้านทานของ sensor ที่วัดได้<br>
 \- R0 คือค่าความต้านทานของเซนเซอร์ใน Clean Air (ไม่มีก๊าซที่ต้องการตรวจจับ)<br>
 
-## Calibration Chart สำหรับ Ammonia
+## Calibration Chart for Ammonia
 <img width="777" height="328" alt="image" src="https://github.com/user-attachments/assets/86169a5f-fbaa-4379-b408-cd4760c5e9c9" /><br>
 
 * Rs0 คือ ความต้านทานของ sensor ที่วัดที่ test condition (400 ppm) 
@@ -74,7 +74,6 @@ Rs/R0 = Gas Concentration<br><br>
 ```
 from machine import ADC, Pin
 from time import sleep
-from math import pow
 
 adc = ADC(Pin(32))          # Native ADC pin on Artron Farm One Board
 adc.atten(ADC.ATTN_11DB)    # for 3.3V Full range
@@ -90,7 +89,7 @@ def read_voltage():
 def read_ppm():
     Vout = read_voltage()
     Rs = RL * (Vc / Vout - 1)
-    ppm = 4.56 * pow(Rs / R0, -2.25)
+    ppm = 4.56 * (Rs / R0)**(-2.25)
     return Vout, Rs, ppm
 
 while True:
