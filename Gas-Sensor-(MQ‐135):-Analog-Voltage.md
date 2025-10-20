@@ -17,6 +17,16 @@
 <img width="556" height="244" alt="image" src="https://github.com/user-attachments/assets/8c65df54-6e85-424e-8421-cf4c873dc14b" /><br>
 * พิจารณาเฉพาะส่วนที่อ่านค่าแก๊ส<br>
 <img width="506" height="396" alt="image" src="https://github.com/user-attachments/assets/3dd98487-9b9a-4c9e-8015-8d22c1ff5fbb" /><br>
+
+## การทำงานของฮีตเตอร์ (Heater)
+* ลวดความร้อน (H) ภายในเซนเซอร์ใช้แรงดัน 5 V เพื่อรักษาอุณหภูมิให้สาร SnO₂ ทำงานได้ดี
+* หากฮีตเตอร์ทำงานไม่คงที่ → ค่า Rs จะไม่เสถียร → ต้องใช้แหล่งจ่ายไฟ 5 V ที่นิ่ง
+* ควรเผาไหม้หรือ pre-heat อย่างน้อย 24–48 ชั่วโมงก่อนใช้งานจริง
+
+## การแปลงเป็นสัญญาณไฟฟ้า
+* ตัวเซนเซอร์จะต่อเป็นวงจรแบ่งแรงดัน (Voltage Divider) กับ ตัวต้านทานภายนอก (Load Resistor, RL)<br>
+* เมื่อความต้านทานของ SnO₂ (Rs) เปลี่ยน → แรงดันตกคร่อม RL ก็เปลี่ยน<br>
+
 <img width="419" height="375" alt="image" src="https://github.com/user-attachments/assets/d9b876de-1b4b-449f-b5b5-5b4f5a85f067" /><br>
 <img width="226" height="142" alt="image" src="https://github.com/user-attachments/assets/79b22aa3-0998-4874-a6d1-d70bfb75bd11" /><br>
 * บอร์ดที่ใช้ ใส่ RL = 1 kOhm<br>
@@ -24,37 +34,24 @@
 * จึงควรเปลี่ยน RL เป็น 20 kOhm เพื่อให้ได้ย่ายของ Vout ที่เหมาะสม<br>
 <img width="247" height="134" alt="image" src="https://github.com/user-attachments/assets/7c1364d4-2518-48a3-aa8a-4a46133fb01b" /><br>
 
-
-## การแปลงเป็นสัญญาณไฟฟ้า
-* ตัวเซนเซอร์จะต่อเป็นวงจรแบ่งแรงดัน (Voltage Divider) กับ ตัวต้านทานภายนอก (Load Resistor, RL)<br>
-* เมื่อความต้านทานของ SnO₂ (Rs) เปลี่ยน → แรงดันตกคร่อม RL ก็เปลี่ยน<br>
-* เราสามารถวัดแรงดันที่ RL แล้วนำไปคำนวณค่าความเข้มข้นของก๊าซได้จากสัดส่วน<br><br>
-
-Rs/Ro = Gas Concentration<br><br>
-
-โดย Ro คือค่าความต้านทานของเซนเซอร์ใน Clean Air (ไม่มีก๊าซที่ต้องการตรวจจับ)<br>
-
-## การทำงานของฮีตเตอร์ (Heater)
-* ลวดความร้อน (H) ภายในเซนเซอร์ใช้แรงดัน 5 V เพื่อรักษาอุณหภูมิให้สาร SnO₂ ทำงานได้ดี
-* หากฮีตเตอร์ทำงานไม่คงที่ → ค่า Rs จะไม่เสถียร → ต้องใช้แหล่งจ่ายไฟ 5 V ที่นิ่ง
-
-## การนำไปใช้งานจริง
-* ควรเผาไหม้หรือ pre-heat อย่างน้อย 24–48 ชั่วโมงก่อนใช้งานจริง
-* ใช้กับไมโครคอนโทรลเลอร์ (Arduino, ESP32 ฯลฯ) โดยอ่านค่าแรงดันที่ขา analog
+## การวัดค่า Ammonia Concentration (ppm)
 * การแปลงค่าความเข้มข้นต้องเทียบกับกราฟ Calibration จาก datasheet
-* บางโมดูลมีขา Digital Output (DO) พร้อมวงจรเปรียบเทียบแรงดัน (Comparator) สำหรับการตั้งค่า threshold แบบง่าย
+* เราสามารถวัดแรงดันที่ RL แล้วนำไปคำนวณค่าความเข้มข้นของก๊าซได้จากสัดส่วน<br><br>
+Rs/R0 = Gas Concentration<br><br>
+โดย <br>
+\- Rs คือ ความต้านทานของ sensor ที่วัดได้<br>
+\- R0 คือค่าความต้านทานของเซนเซอร์ใน Clean Air (ไม่มีก๊าซที่ต้องการตรวจจับ)<br>
 
 ## Calibration Chart สำหรับ Ammonia
 <img width="777" height="328" alt="image" src="https://github.com/user-attachments/assets/86169a5f-fbaa-4379-b408-cd4760c5e9c9" /><br>
-* Rs คือ ความต้านทานของ sensor ที่วัดได้
-* Ro คือ ความต้านทานของ sensor ที่วัดได้ใน clean air (ไม่มีแก๊สที่ต้องการวัด)
-* Rso คือ ความต้านทานของ sensor ที่วัดที่ test condition (400 ppm)
-* ในการศึกษาเบื้องต้นนี้ ยังไม่พิจารณาอิทธิพลจากอุณหถูมิและความชื้น <br><br>
 
-* จากการนำกราฟข้างต้นมาหาสมการ regression สำหรับ ammonia โดย x = log(Rs/Ro), y = log(ppm)<br>
+* Rs0 คือ ความต้านทานของ sensor ที่วัดที่ test condition (400 ppm) 
+* ใน Mini project นี้ ยังไม่พิจารณาอิทธิพลจากอุณหถูมิและความชื้น <br><br>
+
+* จากการนำกราฟข้างต้นมาหาสมการ regression สำหรับ ammonia โดย x = log(Rs/R0), y = log(ppm)<br>
 <img width="521" height="188" alt="image" src="https://github.com/user-attachments/assets/a6864a06-b335-446f-9cac-d85ba06f371b" /><br>
 <img width="757" height="474" alt="image" src="https://github.com/user-attachments/assets/47d9f742-ed10-4544-82b1-bd1c464d65c8" /><br>
-* ได้สมการ  log(ppm) = -2.25*log(Rs/Ro) + 0.659 <br>
+* ได้สมการ  log(ppm) = -2.25*log(Rs/R0) + 0.659 <br>
 
 ## คำนวณ
 <img width="721" height="586" alt="image" src="https://github.com/user-attachments/assets/e8646a9d-a720-4f6e-b4c7-cad4061b4d8f" /><br>
@@ -63,7 +60,7 @@ Rs/Ro = Gas Concentration<br><br>
 * พิจารณาที่ test condition 400ppm <br>
 จากกราฟ Fig.3, จะได้ Rs/Ro = 0.135 <br>
 จากกราฟ Fig.4, ที่อุณหภูมิ 30 degC, ความชื้น 60%RH จะได้ Rs/Ro = 1.0 <br>
-จาก Rs/Ro = RL/Ro (Vc/Vo - 1)
+จาก Rs/R0 = RL/R0 (Vc/Vo - 1)
 ได้ 0.135 = 1k/Ro (1k/Ro -1)
 
 ## ADC Reading
