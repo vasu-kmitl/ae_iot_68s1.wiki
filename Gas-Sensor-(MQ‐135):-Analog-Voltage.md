@@ -1,17 +1,44 @@
 ## Specifications
+ภายในตัวเซนเซอร์จะมี สารกึ่งตัวนำชนิด SnO₂ (Tin Dioxide) เคลือบบนฐานเซรามิก พร้อมลวดความร้อน (heater coil) ที่ใช้ให้ความร้อนกับสารนี้เพื่อให้ทำงานได้ในอุณหภูมิที่เหมาะสม (ประมาณ 200–400 °C)<br><br>
+ใน อากาศบริสุทธิ์ (Clean Air) พื้นผิวของ SnO₂ จะดูดซับออกซิเจน (O₂) จากอากาศ ทำให้เกิดไอออน O⁻, O²⁻ ซึ่งจะดึงอิเล็กตรอนออกจากชั้นนำไฟฟ้าของ SnO₂ → ความต้านทานสูง
+เมื่อมี ก๊าซที่รีดิวซ์ได้ (Reducing Gas) เช่น แอมโมเนีย (NH₃), เบนซีน, คาร์บอนไดออกไซด์บางชนิด, คาร์บอนมอนอกไซด์, ไฮโดรเจน ฯลฯ เข้ามา<br>
+→ ก๊าซเหล่านี้จะทำปฏิกิริยากับออกซิเจนที่ดูดซับไว้บนผิว SnO₂<br>
+→ ปล่อยอิเล็กตรอนกลับคืนสู่สารกึ่งตัวนำ<br>
+→ ทำให้ ความต้านทานไฟฟ้าของ SnO₂ ลดลง<br>
+* https://www.winsen-sensor.com/d/files/PDF/Semiconductor%20Gas%20Sensor/MQ135%20(Ver1.4)%20-%20Manual.pdf
+* https://www.olimex.com/Products/Components/Sensors/Gas/SNS-MQ135/resources/SNS-MQ135.pdf
+
 <img width="787" height="551" alt="image" src="https://github.com/user-attachments/assets/86ff9fbc-3c77-4f2e-81d0-e21063c4c5a7" />
 <img width="782" height="272" alt="image" src="https://github.com/user-attachments/assets/60df12b8-64e8-40c6-9b5a-a7e4f48ce8d7" />
 <img width="240" height="168" alt="image" src="https://github.com/user-attachments/assets/118f7e0f-ba6f-40e2-92d6-d7f3dca50f2a" />
 
-# Schematic
+# Schematic Diagram
 <img width="562" height="277" alt="image" src="https://github.com/user-attachments/assets/3c557f01-208e-44ab-8a7c-8aec841fccf0" /><br>
 <img width="556" height="244" alt="image" src="https://github.com/user-attachments/assets/8c65df54-6e85-424e-8421-cf4c873dc14b" /><br>
-พิจารณาเฉพาะส่วนที่อ่านค่าแก๊ส<br>
+* พิจารณาเฉพาะส่วนที่อ่านค่าแก๊ส<br>
 <img width="506" height="396" alt="image" src="https://github.com/user-attachments/assets/3dd98487-9b9a-4c9e-8015-8d22c1ff5fbb" /><br>
 <img width="226" height="142" alt="image" src="https://github.com/user-attachments/assets/79b22aa3-0998-4874-a6d1-d70bfb75bd11" /><br>
 บอร์ดที่ใช้ ใส่ RL = 1 kOhm
 
-# การหา ppm ของ Ammonia
+## การแปลงเป็นสัญญาณไฟฟ้า
+* ตัวเซนเซอร์จะต่อเป็นวงจรแบ่งแรงดัน (Voltage Divider) กับ ตัวต้านทานภายนอก (Load Resistor, RL)<br>
+* เมื่อความต้านทานของ SnO₂ (Rs) เปลี่ยน → แรงดันตกคร่อม RL ก็เปลี่ยน<br>
+* เราสามารถวัดแรงดันที่ RL แล้วนำไปคำนวณค่าความเข้มข้นของก๊าซได้จากสัดส่วน<br><br>
+
+Rs/Ro = Gas Concentration<br><br>
+
+โดย Ro คือค่าความต้านทานของเซนเซอร์ใน Clean Air (ไม่มีก๊าซที่ต้องการตรวจจับ)<br>
+
+## การทำงานของฮีตเตอร์ (Heater)
+* ลวดความร้อน (H) ภายในเซนเซอร์ใช้แรงดัน 5 V เพื่อรักษาอุณหภูมิให้สาร SnO₂ ทำงานได้ดี
+* หากฮีตเตอร์ทำงานไม่คงที่ → ค่า Rs จะไม่เสถียร → ต้องใช้แหล่งจ่ายไฟ 5 V ที่นิ่ง
+
+## การนำไปใช้งานจริง
+* ควรเผาไหม้หรือ pre-heat อย่างน้อย 24–48 ชั่วโมงก่อนใช้งานจริง
+* ใช้กับไมโครคอนโทรลเลอร์ (Arduino, ESP32 ฯลฯ) โดยอ่านค่าแรงดันที่ขา analog
+* การแปลงค่าความเข้มข้นต้องเทียบกับกราฟ Calibration จาก datasheet
+
+## การหา ppm ของ Ammonia
 <img width="777" height="328" alt="image" src="https://github.com/user-attachments/assets/86169a5f-fbaa-4379-b408-cd4760c5e9c9" /><br>
 * Rs คือ ความต้านทานของ sensor ที่วัดได้
 * Ro คือ ความต้านทานของ sensor ที่วัดได้ใน clean air (ไม่มีแก๊สที่ต้องการวัด)
@@ -50,8 +77,6 @@ while True:
 ```
 
 * https://www.modulemore.com/en/article/54/การใช้งานเซนเซอร์วัดแก๊ส-co2-ด้วย-mq135?srsltid=AfmBOopiczpgCA1LgSqvZnoD-b3V5HOuOlj-dVYVngfi_xA4N3Blybge
-* https://www.winsen-sensor.com/d/files/PDF/Semiconductor%20Gas%20Sensor/MQ135%20(Ver1.4)%20-%20Manual.pdf
-* https://www.olimex.com/Products/Components/Sensors/Gas/SNS-MQ135/resources/SNS-MQ135.pdf
 * https://github.com/rubfi/MQ135
 * https://www.waveshare.com/wiki/MQ-135_Gas_Sensor
 * https://files.waveshare.com/upload/6/62/MQ-135-Gas-Sensor-Schematic.pdf
