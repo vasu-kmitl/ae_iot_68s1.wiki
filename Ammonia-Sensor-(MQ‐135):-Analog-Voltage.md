@@ -78,9 +78,9 @@ from time import sleep
 adc = ADC(Pin(32))          # Native ADC pin on Artron Farm One Board
 adc.atten(ADC.ATTN_11DB)    # for 3.3V Full range
 
-Vc = 5.0      # V supplied
-RL = 20000    # in Ohm
-R0 = 8000     # Updated with calibrated value
+Vc = 5.0      # Vsupplied
+RL = 20       # kOhm
+R0 = 10       # kOhm / Updated with calibrated value
 
 def read_voltage():
     raw = adc.read()
