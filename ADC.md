@@ -59,7 +59,7 @@ $$ \frac{V_{in}}{V_{out}} = 10^{\text{dB}/20} = \text{Ratio} $$
 * ที่ Attn = 0dB (ไม่มีการลดขนาดสัญญาณ) ค่า digital 4096 = 1.1V
 * ESP32 สามารถตั้งค่า Attn เป็น -2.5dB -6dB และ -11dB เพื่อให้สามารถวัดแรงดันที่สูงกว่า 1.1V ได้  
 
-<img width="495" height="122" alt="image" src="https://github.com/user-attachments/assets/a3290d4b-96de-4f5a-857c-8b6764bc18c3" /><br>
+<img width="751" height="178" alt="image" src="https://github.com/user-attachments/assets/3d51a07a-a5c8-4595-aafa-229c3417a88d" /><br>
 
 \*  Vin = Vout * Ratio โดย Vin (max) = 1.1 * Ratio คือ Vin ที่ป้อนแล้วได้แรงดันที่ ADC 1.1V (maximum ADC voltage)  
 \** Vin สูงสุดที่ Attn 11 dB คำนวณได้ 3.9V แต่ ESP32 รับแรงดันได้เพียง 3.3V ส่งผลให้ช่วงปลายของย่านนี้ มีปัญหา saturation และ nonlinearity
