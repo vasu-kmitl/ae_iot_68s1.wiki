@@ -1,7 +1,8 @@
 ## Analog Input on Artron Farm One Board
+* พิจารณาจาก Schematic Diagram https://dl.artronshop.co.th/Farm1/Schematic_IOXESP32%20Farm%20Base_2021-11-24.pdf
 
-<img height="150" alt="image" src="https://github.com/user-attachments/assets/6d138e2d-d84c-4cdf-bae6-c64030c971c0" /><br>
-<img height="300" alt="image" src="https://github.com/user-attachments/assets/42b8dcee-bd74-4bc1-8656-60c5be3b87b9" /><br>
+<img height="150" alt="image" src="https://github.com/user-attachments/assets/6d138e2d-d84c-4cdf-bae6-c64030c971c0" /><br><br>
+<img height="300" alt="image" src="https://github.com/user-attachments/assets/42b8dcee-bd74-4bc1-8656-60c5be3b87b9" /><br><br>
 <img width="315" height="319" alt="image" src="https://github.com/user-attachments/assets/d504a903-2ba2-48e7-973c-438483f47202" /><br>
 
 * หากป้อน Analog Input เข้า A1 แรงดันจะถูกหาร 3 แล้วป้อนเข้าขา 36
@@ -59,10 +60,12 @@ $$ \frac{V_{in}}{V_{out}} = 10^{\text{dB}/20} = \text{Ratio} $$
 * ที่ Attn = 0dB (ไม่มีการลดขนาดสัญญาณ) ค่า digital 4096 = 1.1V
 * ESP32 สามารถตั้งค่า Attn เป็น -2.5dB -6dB และ -11dB เพื่อให้สามารถวัดแรงดันที่สูงกว่า 1.1V ได้  
 
-<img width="751" height="178" alt="image" src="https://github.com/user-attachments/assets/3d51a07a-a5c8-4595-aafa-229c3417a88d" /><br>
+<img width="624" height="177" alt="image" src="https://github.com/user-attachments/assets/ca065556-c7d7-4df6-ab55-536d6f4a3789" /><br>
 
-\*  Vin = Vout * Ratio โดย Vin (max) = 1.1 * Ratio คือ Vin ที่ป้อนแล้วได้แรงดันที่ ADC 1.1V (maximum ADC voltage)  
-\** Vin สูงสุดที่ Attn 11 dB คำนวณได้ 3.9V แต่ ESP32 รับแรงดันได้เพียง 3.3V ส่งผลให้ช่วงปลายของย่านนี้ มีปัญหา saturation และ nonlinearity
+\*  Vin = Vout * Ratio โดย Vin (max) = 1.1 * Ratio คือ Vin ที่ป้อนแล้วได้แรงดันที่ ADC 1.1V (maximum ADC voltage)<br>
+\** Vin สูงสุดที่ Attn 11 dB คำนวณได้ 3.9V แต่ ESP32 รับแรงดันได้เพียง 3.3V ส่งผลให้ช่วงปลายของย่านนี้ มีปัญหา saturation และ nonlinearity<br>
+\*** ถ้าเป็น MicrpPython Default ATTN จะเท่ากับ 0dB (Vref 1.1V) ต้องใช้ adc.atten(ADC.ATTN_11DB) เพื่อใช้ Vref 3.3V<br>
+ถ้าเป็น Arduino C Default ATTN จะเท่ากับ 11dB (Vref 3.3V) ต้องใช้ analogSetAttenuation(ADC_0db); เพื่อใช้ Vref 1.1V<br>
 
 <img width="650" height="380" alt="image" src="https://github.com/user-attachments/assets/97108ab8-d1e2-43dd-bd25-cd86f447ae76" />
 
