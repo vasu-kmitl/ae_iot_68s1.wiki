@@ -51,34 +51,55 @@ Rs/R0 = Gas Concentration<br><br>
 * จากการนำกราฟข้างต้นมาหาสมการ regression สำหรับ ammonia โดย x = log(Rs/R0), y = log(ppm)<br>
 <img width="521" height="188" alt="image" src="https://github.com/user-attachments/assets/a6864a06-b335-446f-9cac-d85ba06f371b" /><br>
 <img width="757" height="474" alt="image" src="https://github.com/user-attachments/assets/47d9f742-ed10-4544-82b1-bd1c464d65c8" /><br>
-* ได้สมการ  log(ppm) = -2.25*log(Rs/R0) + 0.659 <br>
+ได้สมการ  <br>
+<img width="383" height="67" alt="image" src="https://github.com/user-attachments/assets/dacf8792-10f7-40bb-9e48-358063e5abf4" /><br>
+หรือ <br>
+<img width="322" height="108" alt="image" src="https://github.com/user-attachments/assets/5f2c257e-840a-41a3-b199-00b5f2bf5a57" /><br>
 
-## คำนวณ
-<img width="721" height="586" alt="image" src="https://github.com/user-attachments/assets/e8646a9d-a720-4f6e-b4c7-cad4061b4d8f" /><br>
-* ได้สมการ Rs/Ro = RL/Ro (Vc/Vo - 1) <br>
-* เมื่อวัดค่า Vo ได้ ก็จะสามารถคำนวณ Rs/Ro และ ppm ได้ตามลำดับ
-* พิจารณาที่ test condition 400ppm <br>
-จากกราฟ Fig.3, จะได้ Rs/Ro = 0.135 <br>
-จากกราฟ Fig.4, ที่อุณหภูมิ 30 degC, ความชื้น 60%RH จะได้ Rs/Ro = 1.0 <br>
-จาก Rs/R0 = RL/R0 (Vc/Vo - 1)
-ได้ 0.135 = 1k/Ro (1k/Ro -1)
+
+## การเตรียม และ หาค่า R₀ (Clean Air Calibration)
+* ต่อวงจร MQ-135 → ESP32<br>
+ AOUT → ADC (IO32), VCC → 5 V, GND ร่วมกัน
+* Burn-in > 12 – 24 ชม. เพื่อให้ Rs นิ่ง
+* วางในอากาศสะอาด (ไม่มี VOC/แอลกอฮอล์/ซิลิโคน)
+* อ่าน Vout หลายค่า → คำนวณ Rs (อาจใช้มิเตอร์วัด 10 ค่า แต่ละค่าห่างกัน 10 sec)<br>
+<img width="275" height="98" alt="image" src="https://github.com/user-attachments/assets/7045c9e4-425c-43d8-81a0-16727ac29cd9" /><br>
+* ใช้ค่า median หรือ average ของ Rs เป็น R0<br>
+<img width="182" height="63" alt="image" src="https://github.com/user-attachments/assets/b875cdee-065b-4e6b-8557-175671264848" /><br>
+* คำนวณค่า ppm <br>
+<img width="322" height="108" alt="image" src="https://github.com/user-attachments/assets/5f2c257e-840a-41a3-b199-00b5f2bf5a57" /><br>
+	​
 
 ## ADC Reading
 ```
 from machine import ADC, Pin
 from time import sleep
+from math import pow
 
-adc = ADC(Pin(32))       # IO32 (Native ESP32 port / No extra circuit on Artron Farm One Board)
-adc.atten(ADC.ATTN_11DB) # for 3.3V Full range
+adc = ADC(Pin(32))          # Native ADC pin on Artron Farm One Board
+adc.atten(ADC.ATTN_11DB)    # for 3.3V Full range
+
+Vc = 5.0      # V supplied
+RL = 20000    # in Ohm
+R0 = 8000     # Updated with calibrated value
+
+def read_voltage():
+    raw = adc.read()
+    return raw * 3.3 / 4096
+
+def read_ppm():
+    Vout = read_voltage()
+    Rs = RL * (Vc / Vout - 1)
+    ppm = 4.56 * pow(Rs / R0, -2.25)
+    return Vout, Rs, ppm
 
 while True:
-    d  = adc.read()
-    Vo = d/4096*3.3
-    RsRo 
-    print(d)
-    sleep(1)
-```
+    Vo, Rs, ppm = read_ppm()
+    print("Vout = %.3f V, Rs = %.1f kΩ, NH3 = %.1f ppm" % (Vo, Rs/1000, ppm))
+    sleep(2)
 
+```
+## Other References
 * https://www.modulemore.com/en/article/54/การใช้งานเซนเซอร์วัดแก๊ส-co2-ด้วย-mq135?srsltid=AfmBOopiczpgCA1LgSqvZnoD-b3V5HOuOlj-dVYVngfi_xA4N3Blybge
 * https://github.com/rubfi/MQ135
 * https://www.waveshare.com/wiki/MQ-135_Gas_Sensor
