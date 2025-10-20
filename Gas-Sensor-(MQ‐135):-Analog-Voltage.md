@@ -17,8 +17,13 @@
 <img width="556" height="244" alt="image" src="https://github.com/user-attachments/assets/8c65df54-6e85-424e-8421-cf4c873dc14b" /><br>
 * พิจารณาเฉพาะส่วนที่อ่านค่าแก๊ส<br>
 <img width="506" height="396" alt="image" src="https://github.com/user-attachments/assets/3dd98487-9b9a-4c9e-8015-8d22c1ff5fbb" /><br>
+<img width="419" height="375" alt="image" src="https://github.com/user-attachments/assets/d9b876de-1b4b-449f-b5b5-5b4f5a85f067" /><br>
 <img width="226" height="142" alt="image" src="https://github.com/user-attachments/assets/79b22aa3-0998-4874-a6d1-d70bfb75bd11" /><br>
-บอร์ดที่ใช้ ใส่ RL = 1 kOhm
+* บอร์ดที่ใช้ ใส่ RL = 1 kOhm<br>
+* จาก datasheet พบว่า Rs สำหรับ Ammonia มีค่าในช่วง 30k-200k Ohm<br>
+* จึงควรเปลี่ยน RL เป็น 20 kOhm เพื่อให้ได้ย่ายของ Vout ที่เหมาะสม<br>
+<img width="247" height="134" alt="image" src="https://github.com/user-attachments/assets/7c1364d4-2518-48a3-aa8a-4a46133fb01b" /><br>
+
 
 ## การแปลงเป็นสัญญาณไฟฟ้า
 * ตัวเซนเซอร์จะต่อเป็นวงจรแบ่งแรงดัน (Voltage Divider) กับ ตัวต้านทานภายนอก (Load Resistor, RL)<br>
@@ -37,8 +42,9 @@ Rs/Ro = Gas Concentration<br><br>
 * ควรเผาไหม้หรือ pre-heat อย่างน้อย 24–48 ชั่วโมงก่อนใช้งานจริง
 * ใช้กับไมโครคอนโทรลเลอร์ (Arduino, ESP32 ฯลฯ) โดยอ่านค่าแรงดันที่ขา analog
 * การแปลงค่าความเข้มข้นต้องเทียบกับกราฟ Calibration จาก datasheet
+* บางโมดูลมีขา Digital Output (DO) พร้อมวงจรเปรียบเทียบแรงดัน (Comparator) สำหรับการตั้งค่า threshold แบบง่าย
 
-## การหา ppm ของ Ammonia
+## Calibration Chart สำหรับ Ammonia
 <img width="777" height="328" alt="image" src="https://github.com/user-attachments/assets/86169a5f-fbaa-4379-b408-cd4760c5e9c9" /><br>
 * Rs คือ ความต้านทานของ sensor ที่วัดได้
 * Ro คือ ความต้านทานของ sensor ที่วัดได้ใน clean air (ไม่มีแก๊สที่ต้องการวัด)
