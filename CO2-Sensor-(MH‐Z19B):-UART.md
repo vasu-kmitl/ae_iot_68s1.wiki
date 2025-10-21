@@ -21,4 +21,39 @@
 <img width="1070" height="352" alt="image" src="https://github.com/user-attachments/assets/acade218-06b6-430b-82fa-9887cc8512f8" /><br>
 
 * ตัวอย่างบน MicroPython ที่ดีมาก แต่เป็นภาษาญี่ปุ่น<br>
-\- https://medium.com/tichise/m5stackで家とオフィスの二酸化炭素濃度を計測した-3553f7a1434d
+\- https://medium.com/tichise/m5stackで家とオフィスの二酸化炭素濃度を計測した-3553f7a1434d<br>
+
+# Connection
+MHZ19B <---> Artron Farm1<br>
+RX  <---> TX2 (IO17 / In Header)<br>
+TX  <---> RX2 (IO16 / In Header)<br>
+5V  <---> 5V<br>
+GND <---> GND<br>
+<img height="500" alt="image" src="https://github.com/user-attachments/assets/e7a09ccf-ca45-4845-ace8-19bf5fe2d439" /><br>
+
+# Code
+```
+# MH-Z19B CO2 Sensor
+# https://www.winsen-sensor.com/d/files/infrared-gas-sensor/mh-z19b-co2-ver1_0.pdf
+# https://medium.com/tichise/m5stackで家とオフィスの二酸化炭素濃度を計測した-3553f7a1434d
+
+from machine import UART, Pin
+from time import sleep
+
+uart = UART(tx=17, rx=16)
+#uart = UART(2, tx=15, rx=4)
+uart.init(9600, bits=8, parity=None, stop=1)
+
+while True:
+    b = bytearray(b'\xff\x01\x86\x00\x00\x00\x00\x00\x79')
+    uart.flush()
+    uart.write(b)
+    c = bytearray(9)
+    uart.readinto(c, 9)
+    ppm = c[2]*256+c[3]
+    print (ppm)
+    sleep(5)
+
+
+```
+
