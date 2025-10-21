@@ -41,19 +41,19 @@ from machine import UART, Pin
 from time import sleep
 
 uart = UART(tx=17, rx=16)
-#uart = UART(2, tx=15, rx=4)
 uart.init(9600, bits=8, parity=None, stop=1)
 
 while True:
-    b = bytearray(b'\xff\x01\x86\x00\x00\x00\x00\x00\x79')
-    uart.flush()
-    uart.write(b)
-    c = bytearray(9)
-    uart.readinto(c, 9)
-    ppm = c[2]*256+c[3]
+    request  = bytearray(b'\xff\x01\x86\x00\x00\x00\x00\x00\x79') # Read CO2 ppm Command
+    response = bytearray(9)  # Prepare an array to store the response
+    uart.flush()             # Clean unnecessary data on UART port 
+
+    uart.write(request)         # Send the request
+    uart.readinto(response, 9)  # Read the response (know that there are 9 bytes from manual)
+
+    ppm = response[2]*256 + response[3]  # CO2 concentration = HIGH*256 + LOW 
     print (ppm)
+
     sleep(5)
-
-
 ```
 
